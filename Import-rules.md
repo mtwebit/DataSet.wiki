@@ -50,7 +50,7 @@ name: Dictionary import
 input: # Source configuration
   type: xml
   delimiter: entry
-fieldmappings: # specified as field_name: csv_column_id (1, 2, 3, ...)
+fieldmappings: # Maps input tags and attributes to page fields
   title: '@headword'
   xml_data: . # the entire record including its outer tag
 pages:  # Config for child pages
