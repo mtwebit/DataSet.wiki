@@ -14,8 +14,9 @@ A human-readable name for the import.
 ### input
 The source configuration. It may contain
 * type: the source type, e.g. XML or CSV, see the available submodules
-* delimiter: delimiter char (CSV) or tag (XML), e.g. ';' or 'entry'
-* header: the first input row is a header (CSV)
+* delimiter: delimiter char (CSV) or XML tag name surrounding entries (XML), e.g. ';' or 'entry'
+* header: the first input row is a header (CSV only)
+* enclosure: character around CSV fields when they contain the delimiter (CSV only)
 
 ### pages
 The output configuration.
