@@ -1,0 +1,59 @@
+The import is performed according to rules attached to file entries of DataSet pages.  
+The rules are stored in YAML format in the description field next to the file.
+
+## Rule sections
+The import rule description contains the following sections:
+* name - A human-readable name for the import.
+* input - Description of the input source.
+* pages - Description of the output pages.
+* fieldmappings - mappings between source data and page fields.
+
+### Name
+A human-readable name for the import.
+
+### input
+The source configuration. It may contain
+* type: the source type, e.g. XML or CSV, see the available submodules
+* delimiter: delimiter char (CSV) or tag (XML), e.g. ';' or 'entry'
+* header: the first input row is a header (CSV)
+
+### pages
+The output configuration.
+* template: page template for creating/updating/deleting content during import. E.g. template: pdf_page
+* selector: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using @field. E.g. selector: 'pdftitle=@pdftitle'
+
+### fieldmappings
+Describes how to match input data to template fields.  
+The format is: "fieldname: input_selector" where fieldname is the appropriate field of the template, and "input_selector" specifies the location of the data that should be imported to that field.  
+CSV imports specify the column number (starting at 1). Examples:
+```
+  pdftitle: 1  
+  pdf_file: 16
+```
+XML imports may use XPath expressions to select the data. Examples:  
+```
+  title: '@headword'  
+  xml_data: . # the entire record including its outer tag  
+```
+## Data conversion during import
+TODO
+In order to import files to pages you may use locations in the source dataset that are supported by the ->add() method.  
+E.g. during CSV import you specify a file URL in the CSV document, and create a file field to store the downloaded file. Example:
+```
+  pdf_file, 16   # the 16th CSV field contains e.g. ftp://example.org/file.zip
+```
+The import module will fetch the file from the specified location and it will attach it to the page.
+
+# A complete example
+```yaml
+name: Dictionary import
+input: # Source configuration
+  type: xml
+  delimiter: entry
+fieldmappings: # specified as field_name: csv_column_id (1, 2, 3, ...)
+  title: '@headword'
+  xml_data: . # the entire record including its outer tag
+pages:  # Config for child pages
+  template: headword
+  selector: 'title=@title'
+```
