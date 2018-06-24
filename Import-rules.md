@@ -26,16 +26,25 @@ The output configuration.
 ### fieldmappings
 Describes how to match input data to template fields.  
 The format is: "fieldname: input_selector" where fieldname is the appropriate field of the template, and "input_selector" specifies the location of the data that should be imported to that field.  
-CSV imports specify the column number (starting at 1). Examples:
+CSV imports may specify the column number (starting at 1) in the input selector. Examples:
 ```
   pdftitle: 1  
   pdf_file: 16
 ```
-XML imports may use XPath expressions to select the data. Examples:  
+During CSV imports an array may also be used as an input selector. In this case, numerical array values will be replaced by their matching fields in the input, string values will be added to the output as is. Examples:
+```
+  fullname: [1, ' ', 2]             # joining two columns
+  title: [3, ' ', 2, ' (', 1, ')']  # create a human readable page title from several fields
+```
+
+XML imports may use XPath expressions to select the data. Examples:
 ```
   title: '@headword'  
   xml_data: . # the entire record including its outer tag  
 ```
+#### Array input selectors
+If an array is specified as an input selector
+
 ## Data conversion during import
 TODO
 In order to import files to pages you may use locations in the source dataset that are supported by the ->add() method.  
