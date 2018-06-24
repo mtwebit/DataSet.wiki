@@ -42,8 +42,6 @@ XML imports may use XPath expressions to select the data. Examples:
   title: '@headword'  
   xml_data: . # the entire record including its outer tag  
 ```
-#### Array input selectors
-If an array is specified as an input selector
 
 ## Data conversion during import
 TODO
