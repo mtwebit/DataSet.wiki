@@ -21,7 +21,7 @@ The source configuration. It may contain
 ### pages
 The output configuration.
 * template: page template for creating/updating/deleting content during import. E.g. template: pdf_page
-* selector: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using @field. E.g. selector: 'pdftitle=@pdftitle'
+* selector: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using @field. E.g. selector: 'pdftitle=@pdftitle'. Note: the maximum length of a selectorvalue is 100 (PW constraint).
 
 ### fieldmappings
 Describes how to match input data to template fields.  
