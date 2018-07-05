@@ -17,6 +17,7 @@ The source configuration. It may contain
 * delimiter: delimiter char (CSV) or XML tag name surrounding entries (XML), e.g. ';' or 'entry'
 * header: the first input row is a header (CSV only)
 * enclosure: character around CSV fields when they contain the delimiter (CSV only)
+* required_fields: array of CSV column numbers or XPath selectors that are required to have a non-empty value
 
 ### pages
 The output configuration.
