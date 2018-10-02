@@ -45,6 +45,10 @@ XML imports may use XPath expressions to select the data. Examples:
   xml_data: . # the entire record including its outer tag  
 ```
 
+## Handling page reference fields
+In most cases references are resolved using the page title.  
+You can, however, specify other fields to match during import. In order to do this use the Page Autocomplete field type and fill in the "fields to query for autocomplete" textfield.
+
 ## Data conversion during import
 TODO
 In order to import files to pages you may use locations in the source dataset that are supported by the ->add() method.  
