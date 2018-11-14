@@ -3,26 +3,27 @@ The rules are stored in YAML format in the description field next to the file.
 
 ## Rule sections
 The import rule description contains the following sections:
-* name - A human-readable name for the import.
-* input - Description of the input source.
-* pages - Description of the output pages.
-* fieldmappings - mappings between source data and page fields.
+* `name` - A human-readable name for the import.
+* `input` - Description of the input source.
+* `pages` - Description of the output pages.
+* `fieldmappings` - mappings between source data and page fields.
 
 ### Name
 A human-readable name for the import.
 
 ### input
 The source configuration. It may contain
-* type: the source type, e.g. XML or CSV, see the available submodules
-* delimiter: delimiter char (CSV) or XML tag name surrounding entries (XML), e.g. ';' or 'entry'
-* header: the first input row is a header (CSV only)
-* enclosure: character around CSV fields when they contain the delimiter (CSV only)
-* required_fields: array of CSV column numbers or XPath selectors that are required to have a non-empty value
+* `type`: the source type, e.g. XML or CSV, see the available submodules
+* `delimiter`: delimiter char (CSV) or XML tag name surrounding entries (XML), e.g. ';' or 'entry'
+* `header`: the first input row is a header (CSV only)
+* `enclosure`: character around CSV fields when they contain the delimiter (CSV only)
+* `required_fields`: array of CSV column numbers or XPath selectors that are required to have a non-empty value
+* `limit`: maximum number of records to import (good for debugging)
 
 ### pages
 The output configuration.
-* template: page template for creating/updating/deleting content during import. E.g. template: pdf_page
-* selector: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using @field. E.g. selector: 'pdftitle=@pdftitle'.  
+* `template`: page template for creating/updating/deleting content during import. E.g. template: pdf_page
+* `selector`: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using `@field`. E.g. selector: 'pdftitle=@pdftitle'.  
 Note: the maximum length of a selectorvalue is 100 characters (PW constraint). Longer values will be truncated.
 
 ### fieldmappings
