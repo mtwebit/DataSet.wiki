@@ -49,6 +49,17 @@ XML imports may use XPath expressions to select the data. Examples:
 In most cases references are resolved using the page title.  
 You can, however, specify other fields to match during import. In order to do this use the Page Autocomplete field type and fill in the "fields to query for autocomplete" textfield.
 
+## Handling options
+Numeric option values and titles are also supported during the import if you specify option fields using the following scheme:  
+```
+id=title
+```
+or
+```
+id=value|title
+```
+where `id` is the serial ID of the option (PW internal), the value specifies a numeric value present in the input file, and the title is the human-readable form. If you omit the value then the import process will look for the title in the input dataset.
+
 ## Data conversion during import
 TODO
 In order to import files to pages you may use locations in the source dataset that are supported by the ->add() method.  
