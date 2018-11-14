@@ -58,7 +58,7 @@ or
 ```
 id=value|title
 ```
-where `id` is the serial ID of the option (PW internal), the value specifies a numeric value present in the input file, and the title is the human-readable form. If you omit the value then the import process will look for the title in the input dataset.
+where `id` is the serial ID of the option (PW internal), the `value` specifies a numeric value present in the input file, and the `title` is the human-readable display form of the data. If you omit the `value` then the import process will look for the `title` in the input dataset.
 
 ## Data conversion during import
 TODO
