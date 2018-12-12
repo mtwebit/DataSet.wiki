@@ -1,11 +1,11 @@
-The import is performed according to rules attached to file entries of DataSet pages.  
-The rules are stored in YAML format in the description field next to the file.
+The import is performed according to rules attached to file entries of DataSet page files.  
+The rules are stored in YAML format in the description field next to the file.  
 
 ## Rule sections
 The import rule description contains the following sections:
 * `name` - A human-readable name for the import.
 * `input` - Description of the input source.
-* `pages` - Description of the output pages.
+* `pages` - Description of the output pages and import options.
 * `fieldmappings` - mappings between source data and page fields.
 
 ### Name
@@ -23,6 +23,9 @@ The source configuration. It may contain
 ### pages
 The output configuration.
 * `template`: page template for creating/updating/deleting content during import. E.g. template: pdf_page
+* `overwrite`: overwrite already existing data ('no' if it the option missing, 'yes' otherwise)
+* `merge`: merge new fields but don't alter existing data ('no' if missing, 'yes' otherwise)
+* `skip_new`: don't import new data (meaningful if merge or overwrite is set) ('no' if missing, 'yes' otherwise)
 * `selector`: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using `@field`. E.g. selector: 'pdftitle=@pdftitle'.  
 Note: the maximum length of a selectorvalue is 100 characters (PW constraint). Longer values will be truncated.
 
