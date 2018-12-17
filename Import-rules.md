@@ -48,6 +48,13 @@ XML imports may use XPath expressions to select the data. Examples:
   title: '@headword'  
   xml_data: . # the entire record including its outer tag  
 ```
+### csv_data_defaults
+Default values for empty CSV cells as "column_id: value" pairs.
+Only works for CSV inputs.
+
+### field_data_defaults
+Default values for fields ("column_id: value" pairs).  
+This is preloaded before importing a data entry. Default values will be overwritten by input data (if present).
 
 ## Handling page reference fields
 In most cases references are resolved using the page title.  
