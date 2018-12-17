@@ -2,7 +2,7 @@
 
 ### 1. Create a field that contains data set files (e.g. dataset_files)
 Enable the description field for files that contains the import rules for files.  
-(See the Wiki:import rules for more details.)
+(See Wiki:import rules for more details.)
 
 ### 2. Create a global description field for data sets (e.g. dataset_description).
 This is necessary as files are optional, data sets may specify external resources to import data from.
