@@ -17,7 +17,8 @@ Specify the DataSet template and fields described above.
 Also install and set up the module's dependencies (Tasker and TaskerAdmin).
 
 ### Test the import
-Create an empty template (e.g. Data) and an empty dataset and upload a large CSV file to it.  
+Create a template (e.g. Data) that stores test data.
+Create a dataset and upload a large CSV file to it.  
 Add the following rule to the file's description field:
 ```yaml
 name: Testing the import
