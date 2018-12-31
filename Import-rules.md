@@ -93,3 +93,39 @@ pages:  # Config for child pages
   template: headword
   selector: 'title=@title'
 ```
+# More advanced examples
+```yaml
+name: Merging and altering input data
+input: # Source configuration
+  type: csv
+  delimiter: ','
+  header: 2  # contains 2 header rows
+fieldmappings: # specified as field_name: csv_column_id (1, 2, 3, ...)
+  title: [2, ' - ', 4]
+  place_id: ['PlaceID#', 1]
+  place_name: 2
+  county: 4
+pages:  # Config for child pages
+  template: 0_Entities_Place
+  selector: 'place_id=@place_id, title=@title'
+```
+```yaml
+name: Specifying default values
+input: # Source configuration
+  type: csv
+  delimiter: ';'
+  header: 1
+csv_data_defaults: # default values for CSV columns
+  6: '1'   # month
+  7: '1'   # day
+fieldmappings:  # specified as field_name: csv_column_id (1, 2, 3, ...)
+  title: [2, ' - ', 3]
+  event_id: 1
+  event_type: [ '3' ]   # a constant text value
+  event_date: [5, '-', 6, '-', 7]
+  event_date_accuracy: 8
+pages:  # Config for child pages
+  template: Event
+  merge: 1     # Merge new data fields
+  selector: 'event_id=@event_id'
+```
