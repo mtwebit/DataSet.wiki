@@ -101,8 +101,8 @@ input: # Source configuration
   delimiter: ','
   header: 2  # contains 2 header rows
 fieldmappings: # specified as field_name: csv_column_id (1, 2, 3, ...)
-  title: [2, ' - ', 4]
-  place_id: ['PlaceID#', 1]
+  title: [2, ' - ', 4]   # Merging several columns into a string
+  place_id: ['PlaceID#', 1]   # Adding a prefix
   place_name: 2
   county: 4
 pages:  # Config for child pages
@@ -118,11 +118,12 @@ input: # Source configuration
 csv_data_defaults: # default values for CSV columns
   6: '1'   # month
   7: '1'   # day
+  # if column 6 or 7 is empty then use the default values
 fieldmappings:  # specified as field_name: csv_column_id (1, 2, 3, ...)
   title: [2, ' - ', 3]
   event_id: 1
   event_type: [ '3' ]   # a constant text value
-  event_date: [5, '-', 6, '-', 7]
+  event_date: [5, '-', 6, '-', 7]  # construct the date as YYYY-MM-DD
   event_date_accuracy: 8
 pages:  # Config for child pages
   template: Event
