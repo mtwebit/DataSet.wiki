@@ -13,12 +13,13 @@ A human-readable name for the import.
 
 ### input
 The source configuration. It may contain
-* `type`: the source type, e.g. XML or CSV, see the available submodules
-* `delimiter`: delimiter char (CSV) or XML tag name surrounding entries (XML), e.g. ';' or 'entry'
-* `header`: number of header rows (CSV only)
-* `enclosure`: character around CSV fields when they contain the delimiter (CSV only)
-* `required_fields`: array of CSV column numbers or XPath selectors that are required to have a non-empty value
-* `limit`: maximum number of records to import (good for debugging)
+* `type`: the source type, e.g. XML or CSV, see the available submodules.
+* `location`: (optional) location override. Use this location instead of the source file (the file type must be the same).
+* `delimiter`: delimiter char (CSV) or XML tag name surrounding entries (XML), e.g. ';' or 'entry'.
+* `header`: number of header rows (CSV only).
+* `enclosure`: character around CSV fields when they contain the delimiter (CSV only).
+* `required_fields`: array of CSV column numbers or XPath selectors that are required to have a non-empty value.
+* `limit`: maximum number of records to import (good for debugging).
 
 ### pages
 The output configuration.
