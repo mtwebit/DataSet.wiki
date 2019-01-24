@@ -38,10 +38,15 @@ CSV imports may specify the column number (starting at 1) in the input selector.
   pdftitle: 1  
   pdf_file: 16
 ```
-During CSV imports an array may also be used as an input selector. In this case, numerical array values will be replaced by their matching fields in the input, string values will be added to the output as is. Examples:
+During CSV imports a simple array may also be used as an input selector. In this case, numerical array values will be replaced by their matching fields in the input, string values will be added to the output as is. Examples:
 ```
   fullname: [1, ' ', 2]             # joining two columns
   title: [3, ' ', 2, ' (', 1, ')']  # create a human readable page title from several fields
+```
+A special field mapping enables the import of multiple values (arrays) from a single field (e.g. CSV column). In this case the column selector is an associative array (a sequence of mappings in YAML), where the "type" key specifies the input data type (e.g. array), a "separator" is used to construct the array from the field, and a "column" key holds the input selector.  
+Examples:
+```
+  values: { type: array, separator: "|", column: 7 }   # explode the data in column 7 to an array using | as the separator
 ```
 
 XML imports may use XPath expressions to select the data. Examples:
