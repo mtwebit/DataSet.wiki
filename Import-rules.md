@@ -43,7 +43,8 @@ During CSV imports a simple array may also be used as an input selector. In this
   fullname: [1, ' ', 2]             # joining two columns
   title: [3, ' ', 2, ' (', 1, ')']  # create a human readable page title from several fields
 ```
-A special field mapping enables the import of multiple values (arrays) from a single field (e.g. CSV column). In this case the column selector is an associative array (a sequence of mappings in YAML), where the "type" key specifies the input data type (e.g. array), a "separator" is used to construct the array from the field, and a "column" key holds the input selector.  
+A special field mapping enables the import of multiple values (arrays) from a single field (e.g. CSV column). In this case the column selector is an associative array (a sequence of mappings in YAML), where the "type" key specifies the input data type (e.g. array), a "separator" is used to construct the array from the field, and a "column" key holds the input selector.
+WARNING: these fields cannot be used in selectors.    
 Examples:
 ```
   values: { type: array, separator: "|", column: 7 }   # explode the data in column 7 to an array using | as the separator
