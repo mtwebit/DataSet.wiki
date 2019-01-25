@@ -24,6 +24,7 @@ The source configuration. It may contain
 ### pages
 The output configuration.
 * `template`: page template for creating/updating/deleting content during import. E.g. template: pdf_page
+* `required_fields`: page fields that should be set to successfully import an entry
 * `overwrite`: array of field names where existing data will be overwritten
 * `merge`: merge new fields but don't alter existing data ('no' if missing, 'yes' otherwise)
 * `skip_new`: don't import new data (meaningful if merge or overwrite is set) ('no' if missing, 'yes' otherwise)
