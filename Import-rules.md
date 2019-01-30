@@ -1,5 +1,6 @@
 The import is performed according to rules attached to file entries of DataSet page files.  
-The rules are stored in YAML or JSON format in the description field next to the file. Note: if the config is in JSON it should start with a '*' character (it will be removed during parsing).  
+The rules are stored in YAML or JSON format in the description field next to the file.  
+Note: if the config is in JSON format it should start with the prefix 'JSON' (it will be removed during parsing).  
 
 ## Rule sections
 The import rule description contains the following sections:
