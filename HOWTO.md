@@ -1,7 +1,7 @@
 ## How to use this module
 
 ### 1. Installation  
-Install ProcessWire, then [Tasker](https://github.com/mtwebit/Tasker) and this module into site/modules.
+Install ProcessWire, then [Tasker](https://github.com/mtwebit/Tasker) and this module into site/modules.  
 Enable Tasker, TaskerAdmin, DataSet and the appropriate DataSet import module.
 They will create the necessary fields and templates. Review them and make changes if needed.  
 Check the modules' config pages. See [Tasker's wiki](https://github.com/mtwebit/Tasker/wiki) and specify your task executor.
