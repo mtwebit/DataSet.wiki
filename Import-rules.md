@@ -9,7 +9,7 @@ The import rule description contains the following sections:
 * `pages` - Description of the output pages and import options.
 * `fieldmappings` - mappings between source data and page fields.
 
-### Name
+### Name (a single value)
 A human-readable name for the import.
 
 ### input
@@ -40,14 +40,16 @@ CSV imports may specify the column number (starting at 1) in the input selector.
   pdftitle: 1  
   pdf_file: 16
 ```
-During CSV imports a simple array may also be used as an input selector. In this case, numerical array values will be replaced by their matching fields in the input, string values will be added to the output as is. Examples:
+Note: column_id 0 always contains the serial of the row.
+
+During CSV imports a simple array may also be used as an input selector. In this case, numerical array values will be replaced by their matching columns in the input, string values will be simply merged to the output. Examples:
 ```
-  fullname: [1, ' ', 2]             # joining two columns
-  title: [3, ' ', 2, ' (', 1, ')']  # create a human readable page title from several fields
+  fullname: [1, ' ', 2]     # joining columns #1 and #2
+  title: [1, ' [', 0, ']']  # add the row id in brackets to the title.
 ```
-A special field mapping enables the import of multiple values (arrays) from a single field (e.g. CSV column). In this case the column selector is an associative array (a sequence of mappings in YAML), where the "type" key specifies the input data type (e.g. array), a "separator" is used to construct the array from the field, and a "column" key holds the input selector.  
-WARNING: these fields cannot be used in selectors.  
-Examples:
+It is also possible to import multiple values from a single input field. In this case the selector should be an associative array (a sequence of mappings in YAML), where the "type" key specifies the input data type (e.g. array), a "separator" is used to construct the array from the field, and a "column" key holds the input selector.  
+WARNING: these array import fields cannot be used in page selectors during the import.  
+Example:
 ```
   values: { type: array, separator: "|", column: 7 }   # explode the data in column 7 to an array using | as the separator
 ```
