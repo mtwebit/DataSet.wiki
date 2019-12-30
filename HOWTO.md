@@ -1,38 +1,32 @@
 ## How to use this module
 
-### 1. Create a field that contains data set files (e.g. dataset_files)
-Enable the description field for files that contains the import rules for files.  
-(See Wiki:import rules for more details.)
+### 1. Installation  
+Install ProcessWire, then [Tasker](https://github.com/mtwebit/Tasker) and this module into site/modules.
+Enable Tasker, TaskerAdmin, DataSet and the appropriate DataSet import module.
+They will create the necessary fields and templates. Review them and make changes if needed.  
+Check the modules' config pages. See [Tasker's wiki](https://github.com/mtwebit/Tasker/wiki) and specify your task executor.
 
-### 2. Create a global description field (e.g. dataset_description).
-This field describes what templates are used by the data set. (Used to purge data.)
-
-### 3. Create a template for storing data sets (e.g. DataSet)
-It should contain the following fields
-- dataset_description  
-- dataset_files (+ description) (individual sources with description)
-
-### 4. Install and configure the module
-Specify the DataSet template and fields described above.  
-Also install and set up the module's dependencies (Tasker and TaskerAdmin).
-
-### Test the import
-Create a template (e.g. Data) that stores test data.
-Create a dataset and upload a large CSV file to it.  
+### 2. Testing
+Enable debugging in Tasker.  
+Create a new DataSet page and upload a CSV file to it.  
 Add the following rule to the file's description field:
-```yaml
-name: Testing the import
-input: # Source configuration
-  type: csv
-  delimiter: ','
-  header: 1
-  limit: 10  # uncomment this if the first import was successful
-fieldmappings: # specified as field_name: csv_column_id (1, 2, 3, ...)
-  title: 1
-pages:  # Config for child pages
-  template: Data
-  selector: 'title=@title'
+```json
+{
+  "name": "Testing the import",
+  "input": {
+    "type": "csv",
+    "delimiter": ",",
+    "header": 1,
+    "limit": 10
+  },
+  "fieldmappings": {
+    "title": 1
+  },
+  "pages": {
+    "template": "basic-page",
+    "selector": "title=@title"
+  }
+}
 ```
-After saving the DataSet page an import button should appear below the file description.  
-Start the import.  
-This creates a task that will be executed by Tasker. You can monitor its execution and check its logs for errors.
+After saving the page an import link should appear below the file description. Click on the link to create an import task for the dataset. It will be executed by Tasker using the specified execution method.  
+Check the task page for log messages.
