@@ -4,7 +4,7 @@ The rules are described in YAML or JSON format.
 Note: if the config is in JSON format it should start with the prefix 'JSON' (it will be removed during parsing).  
 
 ## Rule sections
-The import rule description contains the following sections:
+The import rule description contains the following main sections:
 * `name` - A human-readable name for the import.
 * `input` - Description of the input source.
 * `pages` - Description of the output pages and import options.
@@ -42,12 +42,12 @@ CSV imports may specify the column number (starting at 1) in the input selector.
   pdftitle: 1  
   pdf_file: 16
 ```
-Note: column_id 0 always contains the serial of the row.
+Note: column_id 0 always contains the serial number of the row.
 
 During CSV imports a simple array may also be used as an input selector. In this case, numerical array values will be replaced by their matching columns in the input, string values will be simply merged to the output. Examples:
 ```
-  fullname: [1, ' ', 2]     # joining columns #1 and #2
-  title: [1, ' [', 0, ']']  # add the row id in brackets to the title.
+  fullname: [1, ' ', 2]     # joining columns #1 and #2 and a space between them
+  title: [1, ' [', 0, ']']  # add the row serial number in brackets to the 1st column value.
 ```
 It is also possible to import multiple values from a single input field. In this case the selector should be an associative array (a sequence of mappings in YAML), where the "type" key specifies the input data type (e.g. array), a "separator" is used to construct the array from the field, and a "column" key holds the input selector.  
 WARNING: these array import fields cannot be used in page selectors during the import.  
@@ -61,20 +61,23 @@ XML imports may use XPath expressions to select the data. Examples:
   title: '@headword'  
   xml_data: . # the entire record including its outer tag  
 ```
+
 ### csv_data_defaults
 Default values for empty CSV cells as "column_id: value" pairs.
 Only works for CSV inputs.
 
 ### field_data_defaults
-Default values for fields ("column_id: value" pairs).  
+Default values for fields ("field_name: value" pairs).  
 This is preloaded before importing a data entry. Default values will be overwritten by input data (if present).
 
-## Handling page reference fields
-In most cases references are resolved using the page title.  
-You can, however, specify other fields to match during import. In order to do this use the Page Autocomplete field type and fill in the "fields to query for autocomplete" textfield.
+## Handling special data types during import
 
-## Handling options
-Numeric option values and titles are also supported during the import if you specify option fields using the following scheme:  
+### Page reference  
+In most cases references are resolved using the page title.  
+You can, however, specify other fields to match during import. In order to do this use the "Page Autocomplete" field type and fill in the "fields to query for autocomplete" textfield.
+
+### Option types
+Numeric option values and titles are also handled during the import if you specify option fields using the following scheme:  
 ```
 id=title
 ```
@@ -84,43 +87,46 @@ id=value|title
 ```
 where `id` is the serial ID of the option (PW internal), the `value` specifies a numeric value present in the input file, and the `title` is the human-readable display form of the data. If you omit the `value` then the import process will look for the `title` in the input dataset.
 
-## Data conversion during import
-TODO
-In order to import files to pages you may use locations in the source dataset that are supported by the ->add() method.  
+## Files
+In order to import files to pages you may use locations that are supported by the PW ->add() method.  
 E.g. during CSV import you specify a file URL in the CSV document, and create a file field to store the downloaded file. Example:
 ```
-  pdf_file, 16   # the 16th CSV field contains e.g. ftp://example.org/file.zip
+  pdf_file, 16   # the 16th field in the CSV file contains URLs like ftp://example.org/file.zip
 ```
-The import module will fetch the file from the specified location and it will attach it to the page.
+The import module will fetch the file from the specified location and it will attach it to the page's pdf_file field.
 
-# A complete example
+# Examples
+
+## A complete configuration example
 ```yaml
 name: Dictionary import
 input: # Source configuration
   type: xml
   delimiter: entry
-fieldmappings: # Maps input tags and attributes to page fields
+fieldmappings:
   title: '@headword'
   xml_data: . # the entire record including its outer tag
-pages:  # Config for child pages
+pages:
   template: headword
   selector: 'title=@title'
 ```
-# More advanced examples
+
+## More advanced examples
 ```yaml
 name: Merging and altering input data
 input: # Source configuration
   type: csv
   delimiter: ','
-  header: 2  # contains 2 header rows
-  exclude_filter: ' @2 == "" && @5 > 10 '    # exclude records where the 2nd column is empty and the 5th's value is higher than 10
+  header: 2      # contains 2 header rows
+  exclude_filter: ' @2 == "" && @5 > 10 '    # exclude rows where the 2nd column is empty and the 5th's value is higher than 10
 fieldmappings: # specified as field_name: csv_column_id (1, 2, 3, ...)
   title: [2, ' - ', 4]   # Merging several columns into a string
-  place_id: ['PlaceID#', 1]   # Adding a prefix
+  place_id: ['PlaceID-#', 1]   # Adding a prefix
   place_name: 2
   county: 4
-pages:  # Config for child pages
-  template: 0_Entities_Place
+pages:
+  template: Place
+  merge: 1    # Extend records with new data but don't alter already existing fields
   selector: 'place_id=@place_id, title=@title'
 ```
 ```yaml
@@ -141,6 +147,6 @@ fieldmappings:  # specified as field_name: csv_column_id (1, 2, 3, ...)
   event_date_accuracy: 8
 pages:  # Config for child pages
   template: Event
-  merge: 1     # Merge new data fields
+  merge: 1     # Merge new field values
   selector: 'event_id=@event_id'
 ```
