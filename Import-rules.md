@@ -20,6 +20,7 @@ The source configuration. It may contain
 * `header`: number of header rows (CSV only).
 * `enclosure`: character around CSV fields when they contain the delimiter (CSV only).
 * `required_fields`: array of CSV column numbers or XPath selectors that are required to have a non-empty value.
+* `exclude_filter`: filter out rows before running the import using a simple PHP logical expression using @n to reference column IDs
 * `limit`: maximum number of records to import (good for debugging).
 
 ### pages
@@ -111,6 +112,7 @@ input: # Source configuration
   type: csv
   delimiter: ','
   header: 2  # contains 2 header rows
+  exclude_filter: ' @2 == "" && @5 > 10 '    # exclude records where the 2nd column is empty and the 5th's value is higher than 10
 fieldmappings: # specified as field_name: csv_column_id (1, 2, 3, ...)
   title: [2, ' - ', 4]   # Merging several columns into a string
   place_id: ['PlaceID#', 1]   # Adding a prefix
