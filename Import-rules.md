@@ -1,5 +1,5 @@
 The module creates a DataSet template type for you. You can upload your data to DataSet pages.  
-The import is performed according to rules stored in the description field next to the files.  
+The data import from these files is performed according to rules stored in the description field next to the files.  
 The rules are described in YAML or JSON format.  
 Note: if the config is in JSON format it should start with the prefix 'JSON' (it will be removed during parsing).  
 
