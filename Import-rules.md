@@ -21,6 +21,7 @@ The source configuration. It may contain
 * `header`: number of header rows (CSV only).
 * `enclosure`: character around CSV fields when they contain the delimiter (CSV only).
 * `required_fields`: array of CSV column numbers or XPath selectors that are required to have a non-empty value.
+* `silent_missing`: if present, missing required fields will not be reported as errors.
 * `exclude_filter`: filter out rows before running the import using a simple PHP logical expression using @n to reference column IDs
 * `limit`: maximum number of records to import (good for debugging).
 
@@ -30,7 +31,8 @@ The output configuration.
 * `required_fields`: page fields that should be set to successfully import an entry
 * `overwrite`: array of field names where existing data will be overwritten
 * `merge`: merge new fields but don't alter existing data ('no' if missing, 'yes' otherwise)
-* `skip_new`: don't import new data (meaningful if merge or overwrite is set) ('no' if missing, 'yes' otherwise)
+* `silent_duplum`: if present, duplicated entries will not be reported as warnings (meaningful if merge or overwrite is NOT set) ('no' if missing, 'yes' otherwise)
+* `skip_new`: if present, don't import new data (meaningful if merge or overwrite is set) ('no' if missing, 'yes' otherwise)
 * `selector`: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using `@field`. E.g. selector: 'pdftitle=@pdftitle'.  
 Note: the maximum length of a selectorvalue is 100 characters (PW constraint). Longer values will be truncated.
 
