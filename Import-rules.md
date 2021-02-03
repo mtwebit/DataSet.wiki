@@ -21,7 +21,7 @@ The source configuration. It may contain
 * `header`: number of header rows (CSV only).
 * `enclosure`: character around CSV fields when they contain the delimiter (CSV only).
 * `required_fields`: array of CSV column numbers or XPath selectors that are required to have a non-empty value.
-* `silent_missing`: if present, missing required fields will not be reported as errors.
+* `silent_missing`: if present, missing required fields will not be reported as errors and missing glue components will not be reported as warnings.
 * `exclude_filter`: filter out rows before running the import using a simple PHP logical expression using @n to reference column IDs
 * `limit`: maximum number of records to import (good for debugging).
 
@@ -38,7 +38,7 @@ Note: the maximum length of a selectorvalue is 100 characters (PW constraint). L
 
 ### fieldmappings
 Describes how to match input data to template fields.  
-The format is: "fieldname: input_selector" where fieldname is the appropriate field of the template, and "input_selector" specifies the location of the data that should be imported to that field.  
+The format is: "fieldname: input_selector" where fieldname is the appropriate field of the template, and "input_selector" specifies the location and assembly of the data that should be imported to that field.  
 CSV imports may specify the column number (starting at 1) in the input selector. Examples:
 ```
   pdftitle: 1  
@@ -46,7 +46,7 @@ CSV imports may specify the column number (starting at 1) in the input selector.
 ```
 Note: column_id 0 always contains the serial number of the row.
 
-During CSV imports a simple array may also be used as an input selector. In this case, numerical array values will be replaced by their matching columns in the input, string values will be simply merged to the output. Examples:
+During CSV imports a "glue" array may also be used as an input selector. In this case, numerical array values will be replaced by their matching columns in the input, string values will be simply merged to the output. If columns are used and they are all empty in the input, the field will be ignored and a warning is issued (unless silent_missing is specified). Examples:
 ```
   fullname: [1, ' ', 2]     # joining columns #1 and #2 and a space between them
   title: [1, ' [', 0, ']']  # add the row serial number in brackets to the 1st column value.
