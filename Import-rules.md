@@ -33,8 +33,9 @@ The output configuration.
 * `merge`: merge new fields but don't alter existing data ('no' if missing, 'yes' otherwise)
 * `silent_duplum`: if present, duplicated entries will not be reported as warnings (meaningful if merge or overwrite is NOT set) ('no' if missing, 'yes' otherwise)
 * `skip_new`: if present, don't import new data (meaningful if merge or overwrite is set) ('no' if missing, 'yes' otherwise)
-* `selector`: a valid ProcessWire selector to select child pages matching the input. Imported fields can be referenced using `@field`. E.g. selector: 'pdftitle=@pdftitle'.  
+* `selector`: a valid ProcessWire selector to select **child** pages matching the input. Imported fields can be referenced using `@field`. E.g. selector: 'pdftitle=@pdftitle'.  
 Note: the maximum length of a selectorvalue is 100 characters (PW constraint). Longer values will be truncated.
+* 'search_global': if present, the selector will search all (not just child) matching pages will be selected. Useful if you want to update / merge your data with datasets uploaded elsewhere.
 
 ### fieldmappings
 Describes how to match input data to template fields.  
