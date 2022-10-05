@@ -1,6 +1,6 @@
 ## DataSet export
-It is possible to export data from pages in CSV format.  
-The module provides a CSV rendered that can be used in your template, e.g.:  
+It is possible to export data from PW pages in CSV format.  
+The module provides a CSV renderer that can be used in your template, e.g.:  
 ```
   header("Content-type: text/csv");
   echo wire('modules')->DataSetRenderer->renderCSV($page);
