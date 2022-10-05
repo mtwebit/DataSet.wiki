@@ -19,7 +19,7 @@ export:
   header: 1
 ```
 
-If the field is a page reference you can specify what field of the referenced page will be printed using this format:
+If the field is a page reference then you can specify what field of the referenced page will be exported:
 `page_ref_field: field_name`
 
 ### Example:
