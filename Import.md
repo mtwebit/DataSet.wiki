@@ -1,9 +1,10 @@
-The module creates a DataSet template type for you. You can upload your data to DataSet pages.  
-The data import from these files is performed according to rules stored in the description field next to them.  
-The rules are described in YAML or JSON format.  
+## DataSet import
+In order to import data you need to create DataSet pages where you can upload your CSV or XML files. (The module creates a DataSet template type for you during install.)  
+The import from these files is performed according to rules stored in the description field next to them.  
+The rules can be described in YAML or JSON format.  
 Note: if the config is in JSON format it should start with the prefix 'JSON' (it will be removed during parsing).  
 
-## Rule sections
+## Import rules
 The import rule description contains the following main sections:
 * `name` - A human-readable name for the import.
 * `input` - Description of the input source.
