@@ -23,9 +23,11 @@ If the field is a page reference then you can specify what field of the referenc
 `page_ref_field: field_name`
 
 ### Example:
-```pages:
+```
+pages:
   template: Event_Marriage
 export:
   fields: [ marriage_id, husband_ref_by_id: person_id, wife_ref_by_id: person_id, place_ref_by_id: title, datetime, datetime_accuracy, source_text ]
   delimiter: ';'
-  header: 1```
+  header: 1
+```
